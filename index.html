@@ -176,7 +176,7 @@ footer a{color:#cfd9e6}
     <p class="sub">Upload your plan now. We'll email a 3D preview still within 2 working days. There's nothing to pay until you approve it.</p>
     <ul class="perks">
       <li><b>01</b><span>No account or card needed</span></li>
-      <li><b>02</b><span>Your plan stays private: it's stored securely and only used for your order</span></li>
+      <li><b>02</b><span>Your plan stays private and is used only for your order</span></li>
       <li><b>03</b><span>Questions? Email <a href="mailto:web24page@gmail.com">web24page@gmail.com</a></span></li>
     </ul>
   </div>
@@ -214,6 +214,9 @@ footer a{color:#cfd9e6}
 
 <script type="module" src="demo.js"></script>
 <script>
+// order backend: Vercel API when hosted there, otherwise FormSubmit (email delivery)
+const USE_API=/vercel\.app$/.test(location.hostname);
+const FORM_ENDPOINT='https://formsubmit.co/ajax/saesheindrakrishna@gmail.com';
 // demo controls
 const chips=[...document.querySelectorAll('.chip')];
 function mark(a){chips.forEach(c=>c.classList.toggle('on',c.dataset.a===a));document.getElementById('hint').textContent=a==='orbit'?'Drag to rotate · scroll to zoom':a==='walk'?'First-person tour of every room':'From 2D plan to 3D'}
@@ -243,10 +246,16 @@ form.onsubmit=async e=>{e.preventDefault();msg.className='msg';
   if(!picked){msg.className='msg err';msg.textContent='Please attach your floor plan.';return}
   if(!document.getElementById('ok').checked){msg.className='msg err';msg.textContent='Please tick the permission box.';return}
   go.disabled=true;go.textContent='Uploading…';
-  try{const buf=await picked.arrayBuffer();let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
-    const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,fileName:picked.name,fileType:picked.type||'application/octet-stream',file:btoa(bin)})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.ok)throw new Error(j.error||'Upload failed');
+  try{let j;
+    if(USE_API){const buf=await picked.arrayBuffer();let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+      const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,fileName:picked.name,fileType:picked.type||'application/octet-stream',file:btoa(bin)})});
+      j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'Upload failed');}
+    else{const id='TV-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      const fd=new FormData();fd.append('_subject','New TechVault 3D order '+id+' ('+d.package+')');fd.append('_template','table');fd.append('_captcha','false');
+      fd.append('Order ID',id);for(const k of ['name','email','phone','country','package','notes'])fd.append(k,d[k]||'');fd.append('_replyto',d.email);fd.append('_honey',d.website||'');
+      fd.append('attachment',picked,picked.name);
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+      const k=await r.json().catch(()=>({}));if(!r.ok||String(k.success)!=='true')throw new Error(k.message||'Upload failed');j={id};}
     form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
     msg.className='msg ok';msg.innerHTML='🎉 <b>Got it!</b> Your order reference is <b>'+j.id+'</b>. We\'ll email your free 3D preview within 2 working days.';
     go.textContent='Sent ✓';
