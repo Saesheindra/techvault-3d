@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Plan to 3D Walkthrough Video | TechVault 3D</title>
+<meta name="description" content="Send your floor plan (PDF, photo or sketch). Get a 3D model, a cinematic fly-around and a first-person walkthrough video of every room. Free preview before you pay. From USD 29 / RM 129.">
+<meta property="og:title" content="Floor Plan to 3D Walkthrough Video | TechVault 3D">
+<meta property="og:description" content="Your 2D floor plan turned into a 3D walkthrough video. Free preview before you pay.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1b2d'/%3E%3Cpath d='M14 40 32 22l18 18v12H14z' fill='%23e8a33d'/%3E%3Cpath d='M26 52V40h12v12' fill='%230f1b2d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0f1b2d;--ink2:#22324a;--mut:#5b6b80;--line:#e3e8ef;--bg:#f7f8fb;--amber:#e8a33d;--amber2:#c9821b;--ok:#1f8a5b;--card:#fff;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.92);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.logo i{display:inline-block;width:30px;height:30px;border-radius:8px;background:var(--amber);position:relative}
+.logo i:after{content:"";position:absolute;left:7px;top:9px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid var(--ink)}
+.logo i:before{content:"";position:absolute;left:9px;top:17px;width:12px;height:6px;background:var(--ink)}
+.logo span{color:var(--amber)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.15s}
+.btn.pri{background:var(--amber);color:var(--ink)}.btn.pri:hover{background:#f2b558}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}.btn.ghost:hover{border-color:#fff}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--ink2)}
+.btn.sm{padding:9px 16px;font-size:14px}
+header.hero{background:radial-gradient(1200px 600px at 75% 10%,#22406b 0,#0f1b2d 60%);color:#fff;padding:56px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:center}
+.pill{display:inline-block;background:rgba(232,163,61,.14);color:var(--amber);border:1px solid rgba(232,163,61,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.035em;margin:16px 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{font-size:18px;color:#c9d4e3;max-width:520px}
+.hero .ctas{display:flex;gap:12px;margin:26px 0 18px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#a9b7ca}
+.trust b{color:#fff}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);background:#0b1422}
+#scene{width:100%;aspect-ratio:16/10;cursor:grab}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.stage .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:rgba(15,27,45,.78);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.stage .tag{position:absolute;left:12px;top:12px;background:rgba(15,27,45,.78);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px}
+.stage .hint{margin-left:auto;color:#c9d4e3;font-size:12px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#9fb0c6;font-size:14px}
+section{padding:78px 0}
+h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.03em;margin:0 0 12px;line-height:1.12}
+.sub{color:var(--mut);font-size:17px;max-width:640px;margin:0 0 38px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{margin:10px 0 6px;font-size:18px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.ico{width:42px;height:42px;border-radius:12px;background:#fff4e2;color:var(--amber2);display:grid;place-items:center;font-size:21px}
+.steps .card{position:relative;padding-top:30px}
+.num{position:absolute;top:-14px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.price{display:flex;flex-direction:column}
+.price.feat{border:2px solid var(--amber);box-shadow:0 18px 50px rgba(232,163,61,.18);position:relative}
+.price.feat:before{content:"Most popular";position:absolute;top:-13px;left:24px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.amt{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:8px 0 0}
+.amt small{font-size:15px;color:var(--mut);font-weight:600;letter-spacing:0}
+.myr{color:var(--mut);font-size:14px;margin-bottom:14px}
+.price ul{list-style:none;padding:0;margin:6px 0 22px;flex:1}
+.price li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.price li:before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:800}
+.addon{margin-top:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px}
+.addon b{font-size:16px}
+.dark-sec{background:var(--ink);color:#fff}
+.dark-sec .sub{color:#b9c6d8}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+label{font-size:13.5px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,select,textarea{font:15px Inter,sans-serif;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+textarea{min-height:96px;resize:vertical}
+.full{grid-column:1/-1}
+.drop{border:2px dashed #c9d3e0;border-radius:14px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;background:#fbfcfe}
+.drop.has{border-color:var(--ok);color:var(--ok);background:#f2fbf6}
+.check{flex-direction:row;align-items:flex-start;font-weight:500;color:var(--mut)}
+.check input{width:auto;margin-top:3px}
+.hp{position:absolute;left:-9999px}
+.msg{grid-column:1/-1;border-radius:12px;padding:14px 16px;font-size:15px;display:none}
+.msg.ok{display:block;background:#eaf7f0;color:#14613f}.msg.err{display:block;background:#fdecec;color:#9b1c1c}
+.formwrap{display:grid;grid-template-columns:.9fr 1.3fr;gap:40px;align-items:start}
+.perks{list-style:none;padding:0;margin:22px 0 0}
+.perks li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;gap:12px}
+.perks li b{color:var(--amber)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--amber2);font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0}
+footer{background:#0b1422;color:#8fa1b8;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#cfd9e6}
+@media (max-width:900px){
+ .hero .wrap,.formwrap{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}
+ nav .links{display:none}form{grid-template-columns:1fr}header.hero{padding-top:34px}
+}
+@media (max-width:520px){.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>TechVault<span>3D</span></a>
+  <div class="links"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn pri sm" href="#order">Free preview</a>
+</div></nav>
+
+<header class="hero" id="demo"><div class="wrap">
+  <div>
+    <span class="pill">Floor plan → 3D walkthrough video</span>
+    <h1>See the house <em>before</em> it's built.</h1>
+    <p class="lead">Send us your floor plan, whether it's a PDF, a photo or a hand sketch. We build the 3D model, film a cinematic fly-around and walk through every room in first person.</p>
+    <div class="ctas"><a class="btn pri" href="#order">Get a free preview →</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+    <div class="trust"><span><b>Free preview</b> before you pay</span><span><b>3 working days</b> delivery</span><span><b>1080p MP4</b> plus vertical reel</span></div>
+  </div>
+  <div class="stage">
+    <div id="scene"><div class="loading">Loading live 3D demo…</div></div>
+    <div class="tag">LIVE DEMO · sample 4-bed house built from a 2D plan</div>
+    <div class="bar">
+      <button class="chip" data-a="replay">▶ Plan → 3D</button>
+      <button class="chip" data-a="walk">🚶 Walk inside</button>
+      <button class="chip" data-a="orbit">⟳ Orbit</button>
+      <span class="hint" id="hint">Drag to rotate · scroll to zoom</span>
+    </div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="center"><h2>Made for people who sell, build or renovate homes</h2><p class="sub">A walkthrough video makes a plain floor plan easy to understand and much easier to share.</p></div>
+  <div class="grid4">
+    <div class="card"><div class="ico">🏷️</div><h3>Property agents</h3><p>Stand out on listings, WhatsApp and Reels, even for sub-sale or off-plan units with no photos yet.</p></div>
+    <div class="card"><div class="ico">🏗️</div><h3>Developers &amp; contractors</h3><p>Show buyers and clients the layout before construction starts. Fewer questions and faster decisions.</p></div>
+    <div class="card"><div class="ico">🛋️</div><h3>Home owners &amp; renovators</h3><p>Check the space, furniture and flow before you spend on renovation or a new build.</p></div>
+    <div class="card"><div class="ico">📐</div><h3>Designers &amp; students</h3><p>Turn 2D drawings into presentation-ready visuals without learning 3D software.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="center"><h2>How it works</h2><p class="sub">Four simple steps. You only pay once you've seen the preview and are happy with it.</p></div>
+  <div class="grid4 steps">
+    <div class="card"><span class="num">1</span><h3>Upload your plan</h3><p>PDF, JPG or a phone photo of a drawing or hand sketch. Add room sizes or style notes if you have them.</p></div>
+    <div class="card"><span class="num">2</span><h3>Free preview</h3><p>Within 2 working days you get a still image of your home in 3D, at no cost.</p></div>
+    <div class="card"><span class="num">3</span><h3>Approve &amp; pay</h3><p>Happy with it? Pay by DuitNow or bank transfer (Malaysia), or PayPal or Wise (international).</p></div>
+    <div class="card"><span class="num">4</span><h3>Get your video</h3><p>MP4 videos and stills, delivered by email within 3 working days of payment.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="center"><h2>Simple, fixed pricing</h2><p class="sub">Prices cover one floor of up to about 3,000 sq ft. Larger or multi-storey plans are quoted with your free preview.</p></div>
+  <div class="grid3">
+    <div class="card price"><h3>Starter</h3><div class="amt">$29 <small>USD</small></div><div class="myr">≈ RM 129</div>
+      <ul><li>3D model built from your plan</li><li>25–30 s aerial "dollhouse" fly-around</li><li>Room names on screen</li><li>1080p MP4</li><li>1 round of changes</li></ul>
+      <a class="btn dark" href="#order" data-pkg="Starter">Choose Starter</a></div>
+    <div class="card price feat"><h3>Signature Tour</h3><div class="amt">$59 <small>USD</small></div><div class="myr">≈ RM 259</div>
+      <ul><li>Everything in Starter</li><li>First-person walk through every room</li><li>Furnished, colour-styled interiors</li><li>Title card, room captions &amp; music</li><li>Vertical 9:16 reel for TikTok/Reels</li><li>2 rounds of changes</li></ul>
+      <a class="btn pri" href="#order" data-pkg="Signature Tour">Choose Signature</a></div>
+    <div class="card price"><h3>Pro Pack</h3><div class="amt">$99 <small>USD</small></div><div class="myr">≈ RM 429</div>
+      <ul><li>Everything in Signature</li><li>AutoCAD DXF redraw of your plan</li><li>6 high-res still renders</li><li>3D model file (DXF mesh)</li><li>Your logo &amp; contact on the video</li><li>3 rounds of changes</li></ul>
+      <a class="btn dark" href="#order" data-pkg="Pro Pack">Choose Pro</a></div>
+  </div>
+  <div class="addon"><div><b>Need only the drawing?</b> We can redraw a scanned PDF, photo or sketch as a clean AutoCAD DXF with layers, dimensions and a title block.</div><a class="btn dark sm" href="#order" data-pkg="CAD Redraw only">From $25 / RM 109</a></div>
+</div></section>
+
+<section class="dark-sec" id="order"><div class="wrap formwrap">
+  <div>
+    <h2>Get your free preview</h2>
+    <p class="sub">Upload your plan now. We'll email a 3D preview still within 2 working days. There's nothing to pay until you approve it.</p>
+    <ul class="perks">
+      <li><b>01</b><span>No account or card needed</span></li>
+      <li><b>02</b><span>Your plan stays private: it's stored securely and only used for your order</span></li>
+      <li><b>03</b><span>Questions? Email <a href="mailto:web24page@gmail.com">web24page@gmail.com</a></span></li>
+    </ul>
+  </div>
+  <form id="f" novalidate>
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>WhatsApp (optional)<input name="phone" maxlength="30" placeholder="+60 …" autocomplete="tel"></label>
+    <label>Country<input name="country" maxlength="60" placeholder="Malaysia"></label>
+    <label class="full">Package
+      <select name="package"><option>Signature Tour</option><option>Starter</option><option>Pro Pack</option><option>CAD Redraw only</option><option>Not sure, advise me</option></select></label>
+    <div class="full"><div class="drop" id="drop">📎 <b>Click to upload your floor plan</b><br><small>PDF, JPG, PNG or a phone photo · max 4 MB (photos are compressed automatically)</small></div>
+      <input type="file" id="file" accept=".pdf,image/*" hidden></div>
+    <label class="full">Notes (optional)<textarea name="notes" maxlength="2000" placeholder="e.g. modern style, warm lighting, room sizes, which rooms to feature, deadline…"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <label class="check full"><input type="checkbox" id="ok" required> I own this plan or have permission to use it, and I agree that TechVault can contact me about this order.</label>
+    <div class="full"><button class="btn pri" id="go" type="submit" style="width:100%">Send my plan for a free preview →</button></div>
+    <div class="msg" id="msg"></div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <div class="center"><h2>Questions</h2></div>
+  <details><summary>What do you need from me?</summary><p>Just the floor plan: a PDF, a CAD file, a clear photo or even a neat hand sketch. Room sizes help. If you have a style in mind (modern, Scandinavian, Japandi…), add it in the notes.</p></details>
+  <details><summary>Is the preview really free?</summary><p>Yes. We build your plan in 3D and send one preview still. You only pay if you want the full video.</p></details>
+  <details><summary>How do I pay?</summary><p>After you approve the preview we send a payment request. In Malaysia you can pay by DuitNow or bank transfer; international clients can use PayPal or Wise.</p></details>
+  <details><summary>Is this photorealistic rendering?</summary><p>Our style is clean, bright and stylised, built to explain the layout clearly and look great on social media. It's not a photoreal architectural render, so we can deliver fast at a fraction of the cost.</p></details>
+  <details><summary>Can you do multi-storey houses, condos or shops?</summary><p>Yes. Each extra floor is quoted along with your free preview, usually about 50% of the package price.</p></details>
+  <details><summary>What about my data?</summary><p>Your plan is stored privately and used only to produce your order. Ask us any time and we'll delete it.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:#fff">TechVault 3D</b> is a service of TechVault, an engineering &amp; AI studio in Malaysia.</div>
+  <div><a href="mailto:web24page@gmail.com">web24page@gmail.com</a> · <a href="#order">Free preview</a></div>
+</div></footer>
+
+<script type="module" src="demo.js"></script>
+<script>
+// demo controls
+const chips=[...document.querySelectorAll('.chip')];
+function mark(a){chips.forEach(c=>c.classList.toggle('on',c.dataset.a===a));document.getElementById('hint').textContent=a==='orbit'?'Drag to rotate · scroll to zoom':a==='walk'?'First-person tour of every room':'From 2D plan to 3D'}
+chips.forEach(c=>c.onclick=()=>{if(!window.TV3D)return;window.TV3D[c.dataset.a]();mark(c.dataset.a)});
+document.addEventListener('tv3d',e=>{if(e.detail==='ready'){document.querySelector('.loading')?.remove();mark('replay')}else mark(e.detail)});
+// package buttons preselect
+document.querySelectorAll('[data-pkg]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[name=package]').value=b.dataset.pkg}));
+// upload
+const drop=document.getElementById('drop'),fileIn=document.getElementById('file');let picked=null;
+drop.onclick=()=>fileIn.click();
+drop.ondragover=e=>{e.preventDefault()};drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])take(e.dataTransfer.files[0])};
+fileIn.onchange=()=>fileIn.files[0]&&take(fileIn.files[0]);
+async function shrink(f){ // compress large images in the browser
+  if(!f.type.startsWith('image/')||f.size<2.5e6)return f;
+  const img=await createImageBitmap(f);const s=Math.min(1,2600/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));return new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'});
+}
+async function take(f){picked=await shrink(f);
+  if(picked.size>4e6){picked=null;drop.className='drop';drop.innerHTML='⚠️ That file is over 4 MB. Please export a smaller PDF, or email it to <b>web24page@gmail.com</b>';return}
+  drop.className='drop has';drop.innerHTML='✅ <b>'+picked.name.replace(/[<>&]/g,'')+'</b> ('+(picked.size/1e6).toFixed(1)+' MB) · click to change'}
+// submit
+const form=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
+form.onsubmit=async e=>{e.preventDefault();msg.className='msg';
+  const d=Object.fromEntries(new FormData(form));
+  if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)){msg.className='msg err';msg.textContent='Please enter your name and a valid email.';return}
+  if(!picked){msg.className='msg err';msg.textContent='Please attach your floor plan.';return}
+  if(!document.getElementById('ok').checked){msg.className='msg err';msg.textContent='Please tick the permission box.';return}
+  go.disabled=true;go.textContent='Uploading…';
+  try{const buf=await picked.arrayBuffer();let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+    const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,fileName:picked.name,fileType:picked.type||'application/octet-stream',file:btoa(bin)})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'Upload failed');
+    form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    msg.className='msg ok';msg.innerHTML='🎉 <b>Got it!</b> Your order reference is <b>'+j.id+'</b>. We\'ll email your free 3D preview within 2 working days.';
+    go.textContent='Sent ✓';
+  }catch(err){go.disabled=false;go.textContent='Send my plan for a free preview →';msg.className='msg err';
+    msg.innerHTML='Sorry, the upload didn\'t go through ('+String(err.message).replace(/[<>&]/g,'')+'). Please try again, or email your plan to <a href="mailto:web24page@gmail.com?subject=Free%203D%20preview">web24page@gmail.com</a>.'}
+};
+</script>
+</body>
+</html>
