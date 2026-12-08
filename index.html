@@ -173,7 +173,7 @@ footer a{color:#cfd9e6}
 <section class="dark-sec" id="order"><div class="wrap formwrap">
   <div>
     <h2>Get your free preview</h2>
-    <p class="sub">Upload your plan now. We'll email a 3D preview still within 2 working days. There's nothing to pay until you approve it.</p>
+    <p class="sub">Send us your plan now. We'll email a 3D preview still within 2 working days. There's nothing to pay until you approve it.</p>
     <ul class="perks">
       <li><b>01</b><span>No account or card needed</span></li>
       <li><b>02</b><span>Your plan stays private and is used only for your order</span></li>
@@ -187,12 +187,13 @@ footer a{color:#cfd9e6}
     <label>Country<input name="country" maxlength="60" placeholder="Malaysia"></label>
     <label class="full">Package
       <select name="package"><option>Signature Tour</option><option>Starter</option><option>Pro Pack</option><option>CAD Redraw only</option><option>Not sure, advise me</option></select></label>
-    <div class="full"><div class="drop" id="drop">📎 <b>Click to upload your floor plan</b><br><small>PDF, JPG, PNG or a phone photo · max 4 MB (photos are compressed automatically)</small></div>
+    <div class="full" id="upl"><div class="drop" id="drop">📎 <b>Click to upload your floor plan</b><br><small>PDF, JPG, PNG or a phone photo · max 4 MB (photos are compressed automatically)</small></div>
       <input type="file" id="file" accept=".pdf,image/*" hidden></div>
     <label class="full">Notes (optional)<textarea name="notes" maxlength="2000" placeholder="e.g. modern style, warm lighting, room sizes, which rooms to feature, deadline…"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <div class="full" id="mailnote" style="display:none;background:#fff8ec;border:1px solid #f3d9a8;border-radius:12px;padding:12px 14px;font-size:14px;color:#6b4b12">📎 When you press the button, your email app opens with your request filled in. <b>Attach your floor plan</b> (PDF or photo) and press send. No email app? Send your plan to <b>web24page@gmail.com</b>.</div>
     <label class="check full"><input type="checkbox" id="ok" required> I own this plan or have permission to use it, and I agree that TechVault can contact me about this order.</label>
-    <div class="full"><button class="btn pri" id="go" type="submit" style="width:100%">Send my plan for a free preview →</button></div>
+    <div class="full"><button class="btn pri" id="go" type="submit" style="width:100%">Request my free preview →</button></div>
     <div class="msg" id="msg"></div>
   </form>
 </div></section>
@@ -216,7 +217,8 @@ footer a{color:#cfd9e6}
 <script>
 // order backend: Vercel API when hosted there, otherwise FormSubmit (email delivery)
 const USE_API=/vercel\.app$/.test(location.hostname);
-const FORM_ENDPOINT='https://formsubmit.co/ajax/saesheindrakrishna@gmail.com';
+const ORDER_EMAIL='web24page@gmail.com';
+if(!USE_API){document.getElementById('upl').style.display='none';document.getElementById('mailnote').style.display='block'}
 // demo controls
 const chips=[...document.querySelectorAll('.chip')];
 function mark(a){chips.forEach(c=>c.classList.toggle('on',c.dataset.a===a));document.getElementById('hint').textContent=a==='orbit'?'Drag to rotate · scroll to zoom':a==='walk'?'First-person tour of every room':'From 2D plan to 3D'}
@@ -243,7 +245,7 @@ const form=document.getElementById('f'),msg=document.getElementById('msg'),go=do
 form.onsubmit=async e=>{e.preventDefault();msg.className='msg';
   const d=Object.fromEntries(new FormData(form));
   if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)){msg.className='msg err';msg.textContent='Please enter your name and a valid email.';return}
-  if(!picked){msg.className='msg err';msg.textContent='Please attach your floor plan.';return}
+  if(USE_API&&!picked){msg.className='msg err';msg.textContent='Please attach your floor plan.';return}
   if(!document.getElementById('ok').checked){msg.className='msg err';msg.textContent='Please tick the permission box.';return}
   go.disabled=true;go.textContent='Uploading…';
   try{let j;
@@ -251,14 +253,13 @@ form.onsubmit=async e=>{e.preventDefault();msg.className='msg';
       const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,fileName:picked.name,fileType:picked.type||'application/octet-stream',file:btoa(bin)})});
       j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'Upload failed');}
     else{const id='TV-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-      const fd=new FormData();fd.append('_subject','New TechVault 3D order '+id+' ('+d.package+')');fd.append('_template','table');fd.append('_captcha','false');
-      fd.append('Order ID',id);for(const k of ['name','email','phone','country','package','notes'])fd.append(k,d[k]||'');fd.append('_replyto',d.email);fd.append('_honey',d.website||'');
-      fd.append('attachment',picked,picked.name);
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd});
-      const k=await r.json().catch(()=>({}));if(!r.ok||String(k.success)!=='true')throw new Error(k.message||'Upload failed');j={id};}
-    form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
-    msg.className='msg ok';msg.innerHTML='🎉 <b>Got it!</b> Your order reference is <b>'+j.id+'</b>. We\'ll email your free 3D preview within 2 working days.';
-    go.textContent='Sent ✓';
+      const body=['Hi TechVault 3D,','','Please make a free 3D preview of my floor plan (attached).','','Order ref: '+id,'Package: '+d.package,'Name: '+d.name,'Email: '+d.email,
+        'WhatsApp: '+(d.phone||'-'),'Country: '+(d.country||'-'),'Notes: '+(d.notes||'-'),'','[Please attach your floor plan: PDF, JPG or a photo]'].join('\n');
+      location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Free 3D preview request - '+d.package+' - '+id)+'&body='+encodeURIComponent(body);
+      j={id,mail:true};}
+    if(!j.mail)form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    msg.className='msg ok';msg.innerHTML=j.mail?'✉️ Your email app should now be open with reference <b>'+j.id+'</b>. <b>Attach your floor plan and press send.</b> We reply with your free 3D preview within 2 working days. Didn\'t open? Email your plan to <a href="mailto:web24page@gmail.com">web24page@gmail.com</a>.':'🎉 <b>Got it!</b> Your order reference is <b>'+j.id+'</b>. We\'ll email your free 3D preview within 2 working days.';
+    go.disabled=false;go.textContent=j.mail?'Open email again →':'Sent ✓';
   }catch(err){go.disabled=false;go.textContent='Send my plan for a free preview →';msg.className='msg err';
     msg.innerHTML='Sorry, the upload didn\'t go through ('+String(err.message).replace(/[<>&]/g,'')+'). Please try again, or email your plan to <a href="mailto:web24page@gmail.com?subject=Free%203D%20preview">web24page@gmail.com</a>.'}
 };
